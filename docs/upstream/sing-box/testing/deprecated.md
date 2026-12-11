@@ -4,6 +4,26 @@ icon: material/delete-alert
 
 # Deprecated Feature List
 
+## 1.15.0
+
+#### TUN `stack` option
+
+The TUN `stack` option is deprecated and will be removed in sing-box 1.17.0.
+
+Since 1.15.0, sing-tun uses its own TCP/IP stack, with substantial improvements over all previous
+implementations in peak performance, energy efficiency, and memory usage.
+Remove the `stack` option to use it, see [Migration](/migration/#migrate-tun-stack).
+
+The `with_gvisor` [build tag](/installation/build-from-source/#build-tags) is no longer included by default;
+configuring `gvisor` or `mixed` without it triggers a deprecation warning and falls back to sing-tun's own TCP/IP stack.
+
+#### Numeric `fallback_delay` in route rule actions
+
+Numeric `fallback_delay` in route rule actions is deprecated,
+use a duration string (such as `"300ms"`) instead.
+
+Old format will be removed in sing-box 1.17.0.
+
 ## 1.14.0
 
 #### Legacy `download_detour` remote rule-set option
@@ -43,8 +63,7 @@ Old fields will be removed in sing-box 1.16.0.
 
 #### `independent_cache` DNS option
 
-`independent_cache` DNS option is deprecated.
-The DNS cache now always keys by transport, making this option unnecessary,
+`independent_cache` DNS option is deprecated,
 check [Migration](../migration/#migrate-independent-dns-cache).
 
 Old fields will be removed in sing-box 1.16.0.
@@ -52,7 +71,7 @@ Old fields will be removed in sing-box 1.16.0.
 #### `store_rdrc` cache file option
 
 `store_rdrc` cache file option is deprecated,
-check [Migration](../migration/#migrate-store-rdrc).
+check [Migration](../migration/#migrate-store_rdrc).
 
 Old fields will be removed in sing-box 1.16.0.
 

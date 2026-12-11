@@ -4,6 +4,25 @@ icon: material/delete-alert
 
 # 废弃功能列表
 
+## 1.15.0
+
+#### TUN `stack` 参数
+
+TUN 的 `stack` 参数已废弃，并将在 sing-box 1.17.0 中被移除。
+
+自 1.15.0 起，sing-tun 使用自有 TCP/IP stack，极限性能、能效以及内存占用均大幅领先于所有旧实现。
+移除 `stack` 参数以使用，参阅[迁移指南](/zh/migration/#迁移-tun-stack)。
+
+`with_gvisor` [构建标记](/zh/installation/build-from-source/#构建标记)已不再默认启用；
+未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP stack。
+
+#### 路由规则动作中的数字 `fallback_delay`
+
+路由规则动作中的数字格式 `fallback_delay` 已废弃，
+请使用持续时间字符串（如 `"300ms"`）代替。
+
+旧格式将在 sing-box 1.17.0 中被移除。
+
 ## 1.14.0
 
 #### 旧版远程规则集 `download_detour` 选项
@@ -43,8 +62,7 @@ TLS 中的内联 ACME 选项（`tls.acme`）已废弃，
 
 #### `independent_cache` DNS 选项
 
-`independent_cache` DNS 选项已废弃。
-DNS 缓存现在始终按传输分离，使此选项不再需要，
+`independent_cache` DNS 选项已废弃，
 参阅[迁移指南](/zh/migration/#迁移-independent-dns-cache)。
 
 旧字段将在 sing-box 1.16.0 中被移除。
