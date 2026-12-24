@@ -1,5 +1,5 @@
 source: https://github.com/SagerNet/sing-box.git
 branch: testing
 version: 1.14
-commit: 712046a26d12bf132568476c14c5b717584d1ac0
+commit: 744473e946427f6558e5c8a8422d51bc171f06a8
 generated_by: scripts/sync-singbox-docs.mjs (do not edit by hand)
